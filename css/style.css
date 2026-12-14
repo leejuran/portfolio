@@ -377,10 +377,16 @@ h1, h2, h3 {
 }
 
 /* ----- 8. 카드 (강의 분야 · 만든 것) ----- */
-.card-grid,
-.repo-list {
+.card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+/* 저장소 카드는 글이 길어서 조금 넓게 (컴퓨터에서 3칸) */
+.repo-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 24px;
 }
 

@@ -307,20 +307,42 @@ const repoList = document.querySelector('#repo-list');
 
 // 영어 저장소 이름에 한글 제목·설명을 덧씌웁니다. (없으면 GitHub 정보 그대로)
 const repoInfo = {
+  portfolio: {
+    title: '나를 소개하는 포트폴리오',
+    description: '지금 보고 계신 이 사이트 (HTML · CSS · JavaScript)',
+  },
+  'leejuran-workout-ai-assistant': {
+    title: '운동 AI 도우미',
+    description: 'AI가 운동을 함께 계획하고 도와주는 서비스',
+  },
+  'today-diet': {
+    title: '오늘의 식단',
+    description: '오늘 먹은 음식을 입력하면 AI가 칼로리를 분석해 주는 서비스',
+  },
+  'mini-npu-simulator': {
+    title: '미니 NPU 시뮬레이터',
+    description: 'AI 칩(NPU)이 계산하는 원리를 파이썬으로 흉내 내 본 실습',
+  },
+  'quiz-game': {
+    title: '퀴즈 게임',
+    description: '파이썬으로 만든 문제 풀이 게임',
+  },
   codyssey_final: {
     title: '생활 · 여행 영어 앱',
     description: '여행과 생활에서 바로 쓰는 영어를 익히는 앱',
     badge: '팀 프로젝트 · 아이디어 제안',
   },
-  portfolio: {
-    title: '나를 소개하는 포트폴리오',
-    description: '지금 보고 계신 이 사이트 (HTML · CSS · JavaScript)',
-  },
 };
 
 // fork(남의 저장소 복사본)는 빼되, 내가 참여한 팀 프로젝트는 예외로 보여 줌
 const FORK_ALLOW = ['codyssey_final'];
-const HIDE = [GITHUB_USER]; // 프로필 소개용 저장소는 숨김
+
+// 과정 중 연습용 저장소와 프로필 저장소는 숨김
+const HIDE = [
+  GITHUB_USER,
+  'final_temp', 'quiz-practice', 'M1-1', 'A1-2-ljr', 'cody1-1',
+  'B1-2', 'B1-3', 'C1-1', 'workstation', 'travel-servey',
+];
 
 function setRepoState(stateClass, message, withRetry) {
   repoList.setAttribute('aria-busy', 'false');
