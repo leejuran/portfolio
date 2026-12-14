@@ -18,7 +18,7 @@
     <div class="container header-inner">
       <a class="logo" href="#top">주란</a>
 
-      <!-- 햄버거 버튼 (모바일 메뉴 동작은 다음 단계에서 JS로 연결) -->
+      <!-- 햄버거 버튼 (좁은 화면에서만 보임) -->
       <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">
         <span class="menu-toggle-bar"></span>
         <span class="menu-toggle-bar"></span>
@@ -34,7 +34,7 @@
         </ul>
       </nav>
 
-      <!-- 다크모드 버튼 (동작은 다음 단계에서 JS로 연결) -->
+      <!-- 다크모드 버튼 (선택은 브라우저에 기억됨) -->
       <button class="theme-toggle" type="button" aria-label="어두운 화면으로 바꾸기">🌙</button>
     </div>
   </header>
@@ -48,9 +48,10 @@
           가르치는 일을 사랑한 25년,<br>
           이제 <span class="highlight">시니어의 배움</span>으로 향합니다
         </h1>
-        <!-- 다음 단계: 이 자리에서 역할이 타이핑 효과로 바뀝니다 -->
+        <!-- 역할이 타이핑 효과로 바뀝니다 (화면 읽기 프로그램에는 고정 문장을 읽어 줌) -->
         <p class="hero-role">
-          <span class="hero-role-text">시니어 인지케어 강사</span>
+          <span class="sr-only">시니어 인지케어 강사, 시니어 AI 활용 교육 강사, 25년 영어 입시지도 교육자</span>
+          <span class="hero-role-text" aria-hidden="true">시니어 인지케어 강사</span><span class="typing-cursor" aria-hidden="true"></span>
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#about">저를 소개합니다</a>
@@ -61,7 +62,7 @@
 
     <!-- ===== 2. About: 소개 ===== -->
     <section class="section about" id="about" aria-labelledby="about-title">
-      <div class="container">
+      <div class="container reveal">
         <h2 class="section-title" id="about-title">소개</h2>
         <div class="about-grid">
           <div class="about-photo">
@@ -100,7 +101,7 @@
 
     <!-- ===== 3. Skills: 강의 분야 ===== -->
     <section class="section skills" id="skills" aria-labelledby="skills-title">
-      <div class="container">
+      <div class="container reveal">
         <h2 class="section-title" id="skills-title">강의 분야</h2>
         <ul class="card-grid">
           <li class="card skill-card">
@@ -129,34 +130,38 @@
 
     <!-- ===== 4. Projects: 만든 것 ===== -->
     <section class="section projects" id="projects" aria-labelledby="projects-title">
-      <div class="container">
+      <div class="container reveal">
         <h2 class="section-title" id="projects-title">만든 것</h2>
         <p class="section-lead">GitHub에 올린 작업들입니다.</p>
 
-        <!-- 다음 단계: GitHub API로 저장소를 불러와 이 안에 카드를 채웁니다 -->
-        <div class="repo-list" id="repo-list" aria-live="polite">
-          <article class="card repo-card">
+        <h3 class="sub-title">대표 작업</h3>
+        <div class="featured-list">
+          <article class="card repo-card featured-card">
             <h3 class="card-title">대전교구 성지순례 길잡이</h3>
+            <span class="badge">AI 네이티브 과정 결과물</span>
             <p>대전교구 성지를 쉽게 찾아가도록 돕는 안내 사이트</p>
-            <a class="btn btn-small" href="https://daejeon-pilgrim.github.io" target="_blank" rel="noopener">사이트 보기</a>
+            <div class="repo-actions">
+              <a class="btn btn-small" href="https://daejeon-pilgrim.github.io" target="_blank" rel="noopener">사이트 보기</a>
+            </div>
           </article>
-          <article class="card repo-card">
-            <h3 class="card-title">생활 · 여행 영어 앱</h3>
-            <span class="badge">팀 프로젝트 · 아이디어 제안</span>
-            <p>여행과 생활에서 바로 쓰는 영어를 익히는 앱</p>
-            <a class="btn btn-small" href="https://github.com/leejuran/codyssey_final" target="_blank" rel="noopener">저장소 보기</a>
-          </article>
+        </div>
+
+        <h3 class="sub-title">GitHub 저장소</h3>
+        <!-- JS가 GitHub API로 저장소를 불러와 이 안에 카드를 채웁니다 -->
+        <div class="repo-list" id="repo-list" aria-live="polite" aria-busy="true">
+          <noscript>
+            <p class="repo-state">저장소 목록은 <a href="https://github.com/leejuran">GitHub</a>에서 보실 수 있어요.</p>
+          </noscript>
         </div>
       </div>
     </section>
 
     <!-- ===== 5. Contact: 문의 ===== -->
     <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <div class="container">
+      <div class="container reveal">
         <h2 class="section-title" id="contact-title">문의</h2>
         <p class="section-lead">강의 문의나 궁금한 점을 남겨 주세요.</p>
 
-        <!-- 다음 단계: JS로 입력값 검사(폼 검증)를 붙입니다 -->
         <form class="contact-form" id="contact-form" novalidate>
           <div class="form-field">
             <label for="contact-name">이름</label>
@@ -174,6 +179,7 @@
             <p class="form-error" id="contact-message-error" aria-live="polite"></p>
           </div>
           <button class="btn btn-primary" type="submit">보내기</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
@@ -187,7 +193,7 @@
     </div>
   </footer>
 
-  <!-- 맨 위로 버튼 (스크롤 동작은 다음 단계) -->
+  <!-- 맨 위로 버튼 (300px 내려가면 나타남) -->
   <a class="scroll-top" href="#top" aria-label="맨 위로 가기">↑</a>
 
   <script src="js/main.js"></script>
