@@ -1,0 +1,524 @@
+/* =========================================================
+   포트폴리오 기본 스타일
+   - 시니어 친화: 본문 18px 이상, 버튼·링크 높이 48px 이상
+   - 색은 모두 아래 변수(--color-...)로 관리 → 다크모드는 변수만 바꾸면 됨
+   ========================================================= */
+
+/* ----- 1. 색과 크기 변수 ----- */
+:root {
+  --color-bg: #fdfaf5;          /* 따뜻한 미색 배경 */
+  --color-surface: #ffffff;     /* 카드 배경 */
+  --color-text: #222222;
+  --color-muted: #555555;
+  --color-primary: #1f5c4a;     /* 짙은 초록: 신뢰·차분함 */
+  --color-primary-text: #ffffff;
+  --color-accent: #c9822b;      /* 따뜻한 주황 포인트 */
+  --color-border: #ddd5c8;
+  --color-error: #b3261e;
+
+  --font-base: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --fs-body: 1.125rem;          /* 18px */
+  --fs-small: 1rem;             /* 16px (가장 작은 글씨) */
+  --fs-h3: 1.375rem;
+  --fs-h2: clamp(1.75rem, 4vw, 2.25rem);
+  --fs-h1: clamp(2rem, 6vw, 3.25rem);
+
+  --touch: 48px;                /* 손가락으로 누르기 편한 최소 크기 */
+  --radius: 12px;
+  --header-height: 72px;
+  --container: 1100px;
+}
+
+/* 다크모드 색 (다음 단계에서 JS가 <html data-theme="dark"> 를 붙임) */
+[data-theme="dark"] {
+  --color-bg: #15191c;
+  --color-surface: #1f2529;
+  --color-text: #f1f1f1;
+  --color-muted: #c4c4c4;
+  --color-primary: #7cc4ab;
+  --color-primary-text: #10221c;
+  --color-accent: #f0b366;
+  --color-border: #3a4247;
+  --color-error: #ff8a80;
+}
+
+/* ----- 2. 기본 초기화 ----- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height); /* 메뉴 클릭 시 제목이 머리글에 가리지 않게 */
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: var(--fs-body);
+  line-height: 1.75;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  word-break: keep-all; /* 한글 단어가 중간에서 끊기지 않게 */
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1, h2, h3 {
+  line-height: 1.35;
+  margin: 0 0 0.75em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  padding: 12px 16px;
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+  z-index: 200;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* ----- 3. 버튼 ----- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch);
+  padding: 12px 28px;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.1);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--color-primary);
+}
+
+.btn-outline:hover {
+  background-color: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+.btn-small {
+  padding: 8px 20px;
+  font-size: var(--fs-small);
+  background: transparent;
+  color: var(--color-primary);
+}
+
+/* ----- 4. 머리글 · 메뉴 ----- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: var(--header-height);
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-text);
+  text-decoration: none;
+  margin-right: auto;
+}
+
+.nav-list {
+  display: flex;
+  gap: 8px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch);
+  padding: 0 14px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+}
+
+.theme-toggle,
+.menu-toggle {
+  width: var(--touch);
+  height: var(--touch);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+/* 햄버거 버튼: 모바일 메뉴 동작을 붙이는 단계에서 보이게 할 예정 */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.menu-toggle-bar {
+  width: 22px;
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--color-text);
+}
+
+/* ----- 5. Hero ----- */
+.hero {
+  padding: 96px 0 80px;
+  background: linear-gradient(160deg, var(--color-surface) 0%, var(--color-bg) 100%);
+}
+
+.hero-eyebrow {
+  margin: 0 0 12px;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.hero-title {
+  font-size: var(--fs-h1);
+  font-weight: 800;
+}
+
+.highlight {
+  color: var(--color-primary);
+}
+
+.hero-role {
+  min-height: 2em; /* 타이핑 효과 때 줄 높이가 흔들리지 않게 */
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+/* ----- 6. 공통 섹션 ----- */
+.section {
+  padding: 88px 0;
+}
+
+.section:nth-of-type(even) {
+  background-color: var(--color-surface);
+}
+
+.section-title {
+  font-size: var(--fs-h2);
+  font-weight: 800;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin-top: 12px;
+  border-radius: 2px;
+  background-color: var(--color-accent);
+}
+
+.section-lead {
+  margin-top: -8px;
+  margin-bottom: 32px;
+  color: var(--color-muted);
+}
+
+.sub-title {
+  margin-top: 32px;
+  font-size: var(--fs-h3);
+}
+
+/* ----- 7. 소개 ----- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.photo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius);
+  border: 2px dashed var(--color-border);
+  color: var(--color-muted);
+}
+
+.stat-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border-radius: var(--radius);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 1.75rem;
+  color: var(--color-primary);
+}
+
+.cert-list li {
+  padding: 8px 0 8px 28px;
+  position: relative;
+}
+
+.cert-list li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: var(--color-primary);
+}
+
+/* ----- 8. 카드 (강의 분야 · 만든 것) ----- */
+.card-grid,
+.repo-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 28px;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+}
+
+.card p {
+  margin: 0;
+  flex-grow: 1;
+}
+
+.card-icon {
+  font-size: 2.25rem;
+}
+
+.card-title {
+  margin: 0;
+  font-size: var(--fs-h3);
+}
+
+.repo-card .btn {
+  align-self: flex-start;
+  margin-top: 12px;
+}
+
+.badge {
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+/* ----- 9. 문의 폼 ----- */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 640px;
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  min-height: var(--touch);
+  padding: 12px 16px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  font: inherit;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  border-color: var(--color-primary);
+}
+
+.form-error {
+  min-height: 1.5em;
+  margin: 4px 0 0;
+  font-size: var(--fs-small);
+  color: var(--color-error);
+}
+
+.contact-form .btn {
+  align-self: flex-start;
+}
+
+/* ----- 10. 바닥글 · 맨 위로 ----- */
+.site-footer {
+  padding: 32px 0;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-muted);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.footer-inner p {
+  margin: 0;
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  font-weight: 700;
+}
+
+.scroll-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: var(--color-primary-text);
+  font-size: 1.5rem;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* ----- 11. 반응형 (화면이 좁을 때) ----- */
+@media (max-width: 768px) {
+  .header-inner {
+    flex-wrap: wrap;
+    padding-bottom: 8px;
+  }
+
+  /* 햄버거 동작을 붙이기 전까지는 메뉴를 줄바꿈해서 보여 줌 */
+  .site-nav {
+    order: 3;
+    width: 100%;
+  }
+
+  .nav-list {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .nav-link {
+    padding: 0 10px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-photo {
+    max-width: 240px;
+  }
+
+  .stat-list {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 64px 0 56px;
+  }
+
+  .section {
+    padding: 64px 0;
+  }
+}
